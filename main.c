@@ -1,16 +1,17 @@
+
+
 #include <stdio.h>
 #include <stdlib.h>
+
+
 
 #include "tokens.h"
 #include "lex.yy.c"
 
 
 
-int main( int argc, char **argv ){
-    NODE *pilha; 
-    DATA elemento;
-    init(&pilha);
-    int estado = 0;
+int main( int argc, char **argv )
+{
     int token;
     ++argv, --argc;  /* skip over program name */
     if ( argc > 0 )
