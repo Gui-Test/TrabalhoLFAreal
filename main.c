@@ -1,10 +1,5 @@
-
-
 #include <stdio.h>
 #include <stdlib.h>
-
-
-
 #include "tokens.h"
 #include "lex.yy.c"
 
@@ -12,7 +7,10 @@
 
 int main( int argc, char **argv )
 {
+    struct Pilha *pil = criaPilha();
+    int estado = 0, estadofinal = 101;
     int token;
+
     ++argv, --argc;  /* skip over program name */
     if ( argc > 0 )
         yyin = fopen( argv[0], "r" );
@@ -22,7 +20,7 @@ int main( int argc, char **argv )
     token = yylex();
     while(token != 0)
     {
-        
+
         if(token==T_OPERATOR){
             printf("::operador = %s\n", yytext);
         }
@@ -43,6 +41,12 @@ int main( int argc, char **argv )
         }
         printf("\n");
         token = yylex();
+    }
+
+    if(estado == estadofinal && pilhaVazia(pil)){
+        printf("\n\n LINGUAGEM  ACEITA! YEEEY!!!!");
+    }else{
+        printf("\n\n LINGUAGEM  NÃO ACEITA! Ooooohhhhh....");
     }
 }
 

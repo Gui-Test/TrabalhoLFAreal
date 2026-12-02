@@ -17,9 +17,9 @@ Para Compilar
 -------------
 
 Se alterar o arquivo pascal.l, rode o flex sobre ele (RUN FLEX.bat)
-(C:\GnuWin32\bin\flex pascal.l)
+( C:\GnuWin32\bin\flex pascal.l )
 Depois compile normalmente o .c 
-(gcc main.c tokens.h -o main)
+( gcc main.c tokens.h -o main )
 
 
 

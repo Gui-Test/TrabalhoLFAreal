@@ -1,57 +1,104 @@
-#include <stdio.h>
+#include <assert.h>
 #include <stdlib.h>
-#define FALSE  0
-#define TRUE  1
+#include <stdio.h>
 #include "tokens.h"
- 
-void init(NODE** top) {/* set top of stack as empty */
-    *top = NULL;
-}
- 
-/* Returns new TOS
- * [In ] Current TOS
- * [In ] Data node to push
- */
-NODE* push(NODE* top, DATA data) {
-    NODE* tmp = (NODE*) malloc(sizeof (NODE));
-    if (tmp == NULL) { // no memory available
-        exit(0);
-    }
-    tmp->data = data;
-    tmp->prev = top;
-    top = tmp;
-    return top;
-}
- 
-/*  Returns new TOS
- * [In] TOS 
- * [Out] Data node to pop
- */
-NODE* pop(NODE *top, DATA *element) {
-    NODE* tmp = top;
-    *element = top->data;
-    top = top->prev;
-    free(tmp);
-    return top;
-}
- 
-DATA* top_of_stack(NODE *top) {
-    return &top->data;
-}
- 
-NODE * push_from_other_stack(NODE *stack_to_push,NODE *stack_to_pop) {
-    DATA elementBuf;
- 
-    //stack_to_push = top_of_stack(stack_to_pop);
-    stack_to_pop = pop(stack_to_pop, &elementBuf);
-    stack_to_push = push(stack_to_push, elementBuf);
- 
-    return stack_to_push;
-}
- 
+
 /*
- * Return 1 if empty
- */
-int is_empty(NODE* top) {
-    return (top == NULL) ? 1 : 0;
+struct NoPilha {
+    char val;
+    struct NoPilha * prox;
+};
+
+struct Pilha {
+    struct NoPilha * topo;
+    struct NoPilha * fundo;
+};
+*/
+
+struct NoPilha * criaNo(char c){
+    struct NoPilha * no = malloc(sizeof(struct NoPilha));
+    assert(no);
+    no->val = c;
+    no->prox=NULL;
+    return no;
+}
+
+void destroiNo(struct NoPilha ** no){
+    assert(no && *no);
+    free(*no);
+    *no=NULL;
+}
+
+struct Pilha * criaPilha(){
+    struct Pilha * p = malloc(sizeof(struct Pilha));
+    assert(p);
+    p->topo = NULL;
+    p->fundo = NULL;
+    return p;
+}
+
+int pilhaVazia(struct Pilha * p){
+    assert(p);
+    return !(p->fundo);
+}
+
+void destroiPilha(struct Pilha ** p){
+    struct NoPilha *no, *anterior;
+    assert(p && *p);
+
+    for(no = (*p)->fundo ; no && no->prox ; ){
+        anterior = no;
+        no = no->prox;
+        destroiNo(&anterior);
+    }
+    free(*p);
+    *p = NULL;
+    return;
+}
+
+void empilha(struct Pilha * p, char c){
+    struct NoPilha * no = criaNo(c);
+    if(pilhaVazia(p)){
+        p->fundo = p->topo = no;
+    }else{
+        p->topo->prox = no;
+        p->topo = no;
+    }
+}
+
+char desempilha(struct Pilha * p){
+    assert(p && p->topo);
+    char c = p->topo->val;
+    struct NoPilha * ultimoNo = p->fundo; // inicia pelo mais baixo na pilha
+    struct NoPilha * anterior; // a ser determinado
+
+    if(! ultimoNo->prox){
+        /* apenas 1 elemento na pilha */
+        anterior = NULL;
+        destroiNo(&ultimoNo);
+        p->topo = p->fundo = NULL;
+        return c;
+    }else{
+        /* mais que 1 elemento na pilha */
+        for( ; ultimoNo->prox ; ultimoNo = ultimoNo->prox ){
+            anterior = ultimoNo;
+        }
+    }
+
+    //printf("Valor %c.\n", ultimoNo->val);
+    
+    destroiNo(&ultimoNo);
+    assert(!ultimoNo); // passa se ultimoNo eh null
+    anterior->prox = NULL;
+    p->topo = anterior;
+
+    return c;
+}
+
+void dumpPilha(struct Pilha * p){
+    struct NoPilha * no;
+    int i;
+    for(i=0, no = p->fundo; no ; no = no->prox, i++)
+        printf("%i=%c.\n", i, no->val);
+        
 }

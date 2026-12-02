@@ -31,7 +31,7 @@ if|then|begin|end|procedure|function|while|do|Result        {
 
 coisa|;   {printf( "Uma coisa: %s\n", yytext ); return T_Alguma_Coisa;}
 
-{ID}">"{ID}|{ID}"<"{ID}|{DIGIT}+">"{ID}|{ID}">"{DIGIT}+|{DIGIT}+"<"{ID} {
+{ID}[ \t\n]+">"[ \t\n]+{ID}|{ID}[ \t\n]+"<"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+">"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"<"[ \t\n]+{ID}|{ID}[ \t\n]">"[ \t\n]{DIGIT}+|{ID}[ \t\n]+"<"[ \t\n]+{DIGIT}+ {
                 printf( "Uma expressao logica: %s\n", yytext ); 
                                         return T_Alguma_Coisa;
         
