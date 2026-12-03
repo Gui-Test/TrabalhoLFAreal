@@ -22,22 +22,22 @@ int main( int argc, char **argv )
     {
 
         if(token==T_OPERATOR){
-            printf("::operador = %s\n", yytext);
+            //printf("::operador = %s\n", yytext);
         }
 
         if(token==T_PROCEDURE){
-            printf("::procedimento = %s\n", yytext);
+            //printf("::procedimento = %s\n", yytext);
         }
 
         if(token == T_INTEGER){
-            printf("::inteiro = %d\n", atoi(yytext));
+            //printf("::inteiro = %d\n", atoi(yytext));
         }
         if(token==T_ID){
-            printf(":: ID = %s\n", yytext);
+            //printf(":: ID = %s\n", yytext);
         }
         
         if(token==T_OTHERS){
-            printf("::outro = %s\n", yytext);
+            //printf("::outro = %s\n", yytext);
         }
         printf("\n");
         token = yylex();

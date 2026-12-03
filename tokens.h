@@ -2,14 +2,32 @@
 #include <string.h>
 #include <stdlib.h>
 
-//Tokens
-#define T_OPERATOR 100
-#define T_PROCEDURE 101
+//Tokens if|then|begin|end|procedure|function|while|do 
+#define T_OPERATOR 101
 #define T_INTEGER 102
 
-#define T_OTHERS  500
+#define T_EXPR 103
 
-#define T_Alguma_Coisa 120
+#define T_IF 104
+#define T_THEN 105
+#define T_BEGIN 106
+#define T_END 107
+#define T_PROCEDURE 108
+#define T_FUNCTION 109
+#define T_WHILE 110
+#define T_DO 111
+#define T_ATRB 112
+#define T_VAR 113
+
+#define T_TYPES 114
+
+#define T_PP 115
+#define T_PV 116
+#define T_PAREESQ 117
+#define T_PAREDIR 118
+#define T_IGUAL 119
+
+#define T_OTHERS  500
 
 #define T_ID 600
 
