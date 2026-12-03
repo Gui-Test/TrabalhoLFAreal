@@ -29,14 +29,26 @@ int main( int argc, char **argv ){
         yyin = stdin;
 
     token = yylex();
+    empilhaW(p, "S");
+
     while(token != 0 && status != REJEITA){
         dumpPilha(p);
         switch(token){
         case T_OPERATOR:
             printf("::operador\n");
+            if(!pilhaVazia(p) && p->topo->val == 'O'){
+                desempilha(p);
+            }else{
+                status = REJEITA;
+            }
             break;
         case T_EXPR:
             printf("::expr\n");
+            if(!pilhaVazia(p) && p->topo->val == 'X'){
+                desempilha(p);
+            }else{
+                status = REJEITA;
+            }
             break;
         case T_ATRB:
             printf("::atrib\n");
@@ -61,17 +73,18 @@ int main( int argc, char **argv ){
             break;
         case T_PP:
             printf("::dois_pontos\n");
-            if(! pilhaVazia(p) && p->topo->val == ':'){
+            if(!pilhaVazia(p) && p->topo->val == ':'){
                 desempilha(p);
             }
             break;
         case T_PV:
             printf("::ponto_virgula\n");
-            if(! pilhaVazia(p) && p->topo->val == ';'){
+            if(!pilhaVazia(p) && p->topo->val == ';'){
                 desempilha(p);
             }
+            break;
         case T_PAREESQ:
-            printf("::pareesq\n");
+           printf("::pareesq\n");
             if(p->topo->val == '('){
                 desempilha(p);
                 //empilhaW(p, "A"); // empilha ARGUMENTOS quaisquer
@@ -85,10 +98,7 @@ int main( int argc, char **argv ){
             switch(p->topo->val){
                 case ')':
                     desempilha(p);
-                    empilhaW(p, ":");
-                    break;
-                case 'A':
-                    desempilha(p);
+                break;
             }
             break;
         case T_IGUAL:
@@ -96,35 +106,42 @@ int main( int argc, char **argv ){
             break;
         case T_THEN:
             printf("::then\n");
+            if(!pilhaVazia(p) && p->topo->val == 'N'){
+                desempilha(p);
+            }else{
+                status = REJEITA;
+            }  
             break;
         case T_DO:
             printf("::do\n");
             break;
         case T_BEGIN:
             printf("::begin\n");
-            if(p->topo->val == 'B'){
+            if(!pilhaVazia(p) && p->topo->val == 'B'){
                 desempilha(p);
-                empilhaW(p, "SE;");
+                //empilhaW(p, "E;");
             }
             break;
         case T_END:
+            while(p->topo->val == 'S'){
+                    desempilha(p);
+            }
             printf("::end\n");
-            if(p->topo->val == 'E'){
+            if(!pilhaVazia(p) && p->topo->val == 'E'){
                 desempilha(p);
-                empilhaW(p, ";");
             }
             break;
-        case T_BEGINEND:
+        /*case T_BEGINEND:
             printf("::beginend\n");
-            if(p->topo->val == 'B'){
+            if(!pilhaVazia(p) && p->topo->val == 'B'){
                 desempilha(p);
                 empilhaW(p, ";");
             }
-            break;
+            break;*/
         case T_FUNCTION:
             printf("::function\n");
             // nao le nada da pilha
-            empilhaW(p, "I():T;");
+            empilhaW(p, "I():T;BSE;");
             break;
         case T_PROCEDURE:
             printf("::procedure\n");
@@ -132,12 +149,26 @@ int main( int argc, char **argv ){
             break;
         case T_IF:
             printf("::if\n");
+            if(!pilhaVazia(p) && p->topo->val == 'S'){
+                desempilha(p);
+                empilhaW(p, "XNBSE;S");
+            }
             break;
         case T_WHILE:
             printf("::while\n");
             break;
         case T_VAR:
             printf("::var\n");
+            if(! pilhaVazia(p) ){
+                switch(p->topo->val){
+                case 'S':
+                    desempilha(p);
+                    empilhaW(p, "I:T;S");
+                    break;
+                default:
+                    status = REJEITA;
+                }
+            }
             break;
         case T_TYPE:
             printf("::type\n");
@@ -162,9 +193,10 @@ int main( int argc, char **argv ){
         }
         token = yylex();
 
-        if(!pilhaVazia(p)){
-            printf("Topo : %c \n", p->topo->val);
-        }
+    }
+
+    while(!pilhaVazia(p) && p->topo->val == 'S'){
+        desempilha(p);
     }
 
     if(pilhaVazia(p) && status != REJEITA)

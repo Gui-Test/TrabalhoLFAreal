@@ -51,6 +51,9 @@ void destroiPilha(struct Pilha ** p){
         no = no->prox;
         destroiNo(&anterior);
     }
+    if(no)
+        destroiNo(&no);
+        
     free(*p);
     *p = NULL;
     return;
@@ -66,8 +69,25 @@ void empilha(struct Pilha * p, char c){
     }
 }
 
+void empilhaW(struct Pilha * p, char * s){
+    char c;
+    for(int i = strlen(s); i > 0 ; i--){
+        c = *(s+i-1);
+    
+        struct NoPilha * no = criaNo(c);
+        if(pilhaVazia(p)){
+            p->fundo = p->topo = no;
+        }else{
+            p->topo->prox = no;
+            p->topo = no;
+        }
+    }
+    //dumpPilha(p);
+}
+
 char desempilha(struct Pilha * p){
-    assert(p && p->topo);
+    assert(p);
+    assert(p->topo);
     char c = p->topo->val;
     struct NoPilha * ultimoNo = p->fundo; // inicia pelo mais baixo na pilha
     struct NoPilha * anterior; // a ser determinado
@@ -95,28 +115,35 @@ char desempilha(struct Pilha * p){
     return c;
 }
 
+void reverse(char str[]){
+    size_t left = 0;
+    size_t right = strlen(str);
+
+    // Swap characters from both ends
+    while (left < right){
+        right--;
+
+        char temp = str[left];
+        str[left] = str[right];
+        str[right] = temp;
+
+        left++;
+    }
+}
+
 void dumpPilha(struct Pilha * p){
     struct NoPilha * no;
     int i;
+    char str[10000];
+    printf("DUMP_PILHA (topo -> fundo) = ");
     for(i=0, no = p->fundo; no ; no = no->prox, i++)
-        printf("%i=%c.\n", i, no->val);
+        sprintf(str+i, "%c", no->val);
+        //printf("%i=%c.\n", i, no->val);
+    str[i]=0;
+    reverse(str);
+    printf("%s\n", str);
         
-}
-
-void empilhaW(struct Pilha * p, char * s){
-    char c;
-    for(int i = strlen(s); i > 0 ; i--){
-        c = *(s+i-1);
-    
-        struct NoPilha * no = criaNo(c);
-        if(pilhaVazia(p)){
-            p->fundo = p->topo = no;
-        }else{
-            p->topo->prox = no;
-            p->topo = no;
-        }
-    }
-    //dumpPilha(p);
+    fflush(stdout);
 }
 
 struct Pilha * clonarPilha(struct Pilha * p){

@@ -136,7 +136,7 @@ integer|float|char|real     {
      
 {ID}|"Result"      { return T_ID;}
      
-"+"|"-"|"*"|"/"   {return T_OPERATOR;}
+"+"|"-"|"*"|"/"|">|"<"   {return T_OPERATOR;}
      
 "{"[^}\n]*"}"     /* eat up one-line comments */
      
