@@ -87,56 +87,11 @@ integer|float|char|real     {
 		return T_IGUAL;
         }
 
-{ID}">"{ID}|{ID}"<"{ID}|{DIGIT}+">"{ID}|{DIGIT}+"<"{ID}|{ID}">"{DIGIT}+|{ID}"<"{DIGIT}+      {
-                        return T_EXPR;        
-}
-
-{ID}[ \t\n]+">"[ \t\n]+{ID}|{ID}[ \t\n]+"<"[ \t\n]+{ID}                 {
-        return T_EXPR;
-}
-
-{DIGIT}+[ \t\n]+">"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"<"[ \t\n]+{ID}         {
-        return T_EXPR;
-}
-
-{ID}[ \t\n]+">"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"<"[ \t\n]+{DIGIT}+         {
-        return T_EXPR;
-}
-
-{ID}"+"{ID}|{ID}"-"{ID}|{ID}"*"{ID}|{ID}"/"{ID}         {
-        return T_EXPR;
-}
-
-{DIGIT}+"+"{ID}|{DIGIT}+"-"{ID}|{DIGIT}+"*"{ID}|{DIGIT}+"/"{ID}         {
-        return T_EXPR;
-}
-
-{ID}"+"{DIGIT}+|{ID}"-"{DIGIT}+|{ID}"*"{DIGIT}+|{ID}"/"{DIGIT}+ {
-        return T_EXPR;
-}
-
-{ID}[ \t\n]+"+"[ \t\n]+{ID}|{ID}[ \t\n]+"-"[ \t\n]+{ID}|{ID}[ \t\n]+"*"[ \t\n]+{ID}|{ID}[ \t\n]+"/"[ \t\n]+{ID}         {
-        return T_EXPR;
-}
-
-{DIGIT}+[ \t\n]+"+"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"-"[ \t\n]+{ID}         {
-        return T_EXPR;
-}
-{DIGIT}+[ \t\n]+"*"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"/"[ \t\n]+{ID}         {
-        return T_EXPR;
-}
-
-{ID}[ \t\n]+"+"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"-"[ \t\n]+{DIGIT}+         {
-        return T_EXPR;
-}
-{ID}[ \t\n]+"*"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"/"[ \t\n]+{DIGIT}+         {
-        return T_EXPR;
-}
 
      
 {ID}|"Result"      { return T_ID;}
      
-"+"|"-"|"*"|"/"|">|"<"   {return T_OPERATOR;}
+"+"|"-"|"*"|"/"|">"|"<"   {return T_OPERATOR;}
      
 "{"[^}\n]*"}"     /* eat up one-line comments */
      

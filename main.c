@@ -151,7 +151,7 @@ int main( int argc, char **argv ){
             printf("::if\n");
             if(!pilhaVazia(p) && p->topo->val == 'S'){
                 desempilha(p);
-                empilhaW(p, "XNBSE;S");
+                empilhaW(p, "IOINBSE;S");
             }
             break;
         case T_WHILE:
