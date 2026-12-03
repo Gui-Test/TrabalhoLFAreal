@@ -1,7 +1,7 @@
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include "tokens.h"
+#include "def.h"
 
 /*
 struct NoPilha {
@@ -101,4 +101,33 @@ void dumpPilha(struct Pilha * p){
     for(i=0, no = p->fundo; no ; no = no->prox, i++)
         printf("%i=%c.\n", i, no->val);
         
+}
+
+void empilhaW(struct Pilha * p, char * s){
+    char c;
+    for(int i = strlen(s); i > 0 ; i--){
+        c = *(s+i-1);
+    
+        struct NoPilha * no = criaNo(c);
+        if(pilhaVazia(p)){
+            p->fundo = p->topo = no;
+        }else{
+            p->topo->prox = no;
+            p->topo = no;
+        }
+    }
+    //dumpPilha(p);
+}
+
+struct Pilha * clonarPilha(struct Pilha * p){
+    assert(p);
+    struct Pilha * c = criaPilha();
+    struct NoPilha *no;
+    
+    for(no = p->fundo; no; no=no->prox){
+        empilha(c, no->val);
+    }
+    
+
+    return c;
 }

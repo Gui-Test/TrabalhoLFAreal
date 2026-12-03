@@ -12,107 +12,131 @@ ID       [a-z][a-z0-9]*
 %%
      
 {DIGIT}+    {
-                 printf( "An integer: %s (%d)\n", yytext,
-                         atoi( yytext ) );
-						 return T_INTEGER;
+						 return T_TYPE;
                  }
      
 {DIGIT}+"."{DIGIT}*        {
-                 printf( "A float: %s (%g)\n", yytext,
-                         atof( yytext ) );
-						 return T_OTHERS;
+						 return T_TYPE;
                  }
      
 if      {
-        printf( "An if: %s\n", yytext );
 	return T_IF;
         }
 
 then    {     
-        printf( "An then: %s\n", yytext );
 	return T_THEN;
                  }
 
 begin   {
-        printf( "An begin: %s\n", yytext );
 	return T_BEGIN;
         }
 
 end     {
-        printf( "An end: %s\n", yytext );
 	return T_END;
         }
 
+begin[ \t\n]+end   {
+	return T_BEGINEND;
+}
+
 procedure  {
-                printf( "An procedure: %s\n", yytext );
 		return T_PROCEDURE;
         }
 
 function  {
-                printf( "An function: %s\n", yytext );
 		return T_FUNCTION;
         }
 
 while   {
-                printf( "A while: %s\n", yytext );
 		return T_WHILE;
         }
 
 do      {
-                printf( "A do: %s\n", yytext );
 		return T_DO;
         }
 
 var     {
-                printf( "Declaracao variavel: %s\n", yytext );
 		return T_VAR;
         }
 
 integer|float|char|real     {
-                printf( "Tipo: %s\n", yytext );
-		return T_VAR;
+		return T_TYPE;
         }
 
-:=      {
-                printf( "Uma atribuicao: %s\n", yytext );
+":="      {
 		return T_ATRB;
         }
 
-:      {
-                printf( "2 pontos: %s\n", yytext );
+":"      {
 		return T_PP;
         }
 
-;      {
-                printf( "ponto-virgula: %s\n", yytext );
+";"      {
 		return T_PV;
         }
 
 "("      {
-                printf( "abre-parenteses: %s\n", yytext );
 		return T_PAREESQ;
         }
 
 ")"      {
-                printf( "fecha-parenteses: %s\n", yytext );
 		return T_PAREDIR;
         }
 
-=      {
-                printf( "igual: %s\n", yytext );
+"="      {
 		return T_IGUAL;
         }
 
-
-{ID}[ \t\n]+">"[ \t\n]+{ID}|{ID}[ \t\n]+"<"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+">"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"<"[ \t\n]+{ID}|{ID}[ \t\n]+">"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"<"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"+"[ \t\n]+{ID}|{ID}[ \t\n]+"-"[ \t\n]+{ID}|{ID}[ \t\n]+"*"[ \t\n]+{ID}|{ID}[ \t\n]+"/"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"+"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"-"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"*"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"/"[ \t\n]+{ID}|{ID}[ \t\n]+"+"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"-"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"*"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"/"[ \t\n]+{DIGIT}+      {
-                printf( "Uma expressao : %s\n", yytext ); 
-                                        return T_EXPR;
-        
+{ID}">"{ID}|{ID}"<"{ID}|{DIGIT}+">"{ID}|{DIGIT}+"<"{ID}|{ID}">"{DIGIT}+|{ID}"<"{DIGIT}+      {
+                        return T_EXPR;        
 }
+
+{ID}[ \t\n]+">"[ \t\n]+{ID}|{ID}[ \t\n]+"<"[ \t\n]+{ID}                 {
+        return T_EXPR;
+}
+
+{DIGIT}+[ \t\n]+">"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"<"[ \t\n]+{ID}         {
+        return T_EXPR;
+}
+
+{ID}[ \t\n]+">"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"<"[ \t\n]+{DIGIT}+         {
+        return T_EXPR;
+}
+
+{ID}"+"{ID}|{ID}"-"{ID}|{ID}"*"{ID}|{ID}"/"{ID}         {
+        return T_EXPR;
+}
+
+{DIGIT}+"+"{ID}|{DIGIT}+"-"{ID}|{DIGIT}+"*"{ID}|{DIGIT}+"/"{ID}         {
+        return T_EXPR;
+}
+
+{ID}"+"{DIGIT}+|{ID}"-"{DIGIT}+|{ID}"*"{DIGIT}+|{ID}"/"{DIGIT}+ {
+        return T_EXPR;
+}
+
+{ID}[ \t\n]+"+"[ \t\n]+{ID}|{ID}[ \t\n]+"-"[ \t\n]+{ID}|{ID}[ \t\n]+"*"[ \t\n]+{ID}|{ID}[ \t\n]+"/"[ \t\n]+{ID}         {
+        return T_EXPR;
+}
+
+{DIGIT}+[ \t\n]+"+"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"-"[ \t\n]+{ID}         {
+        return T_EXPR;
+}
+{DIGIT}+[ \t\n]+"*"[ \t\n]+{ID}|{DIGIT}+[ \t\n]+"/"[ \t\n]+{ID}         {
+        return T_EXPR;
+}
+
+{ID}[ \t\n]+"+"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"-"[ \t\n]+{DIGIT}+         {
+        return T_EXPR;
+}
+{ID}[ \t\n]+"*"[ \t\n]+{DIGIT}+|{ID}[ \t\n]+"/"[ \t\n]+{DIGIT}+         {
+        return T_EXPR;
+}
+
      
-{ID}|Result      { printf( "An identifier: %s\n", yytext ); return T_ID;}
+{ID}|"Result"      { return T_ID;}
      
-"+"|"-"|"*"|"/"   {printf( "An operator: %s\n", yytext ); return T_OPERATOR;}
+"+"|"-"|"*"|"/"   {return T_OPERATOR;}
      
 "{"[^}\n]*"}"     /* eat up one-line comments */
      
